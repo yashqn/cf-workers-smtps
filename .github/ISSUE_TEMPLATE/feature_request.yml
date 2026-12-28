@@ -1,0 +1,16 @@
+name: Feature Request
+description: Suggest an improvement to cf-workers-smtps.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case
+      placeholder: What email or Cloudflare Workers workflow are you trying to enable?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or behavior
+      placeholder: Describe the ideal API surface (keeping zero runtime dependencies in mind).

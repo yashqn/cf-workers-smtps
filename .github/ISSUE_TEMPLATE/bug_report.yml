@@ -1,0 +1,23 @@
+name: Bug Report
+description: Report a protocol, MIME, or Cloudflare Workers compatibility issue.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      placeholder: Describe the issue and include the SmtpsError stage/code if applicable.
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: SMTP provider & port
+      placeholder: e.g. smtp.gmail.com:465
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      placeholder: Paste a minimal Worker snippet (redact credentials!).
+    validations:
+      required: true
