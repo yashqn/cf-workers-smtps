@@ -127,8 +127,8 @@ describe("createSmtpsClient & sendSmtpsEmail", () => {
     const client = createSmtpsClient({
       host: "smtp.gmail.com",
       auth: { user: "sender@gmail.com", pass: "abcd efgh ijkl mnop" },
-      defaultFrom: "Open Vichar <sender@gmail.com>",
-      ehloDomain: "open-vichar.pages.dev",
+      defaultFrom: "Acme Mail <sender@gmail.com>",
+      ehloDomain: "mail.example.com",
       connect: mock.connector,
     });
 
@@ -145,10 +145,10 @@ describe("createSmtpsClient & sendSmtpsEmail", () => {
     expect(mock.isClosed()).toBe(true);
     expect(result.accepted).toEqual(["user@example.com", "cc@example.com", "bcc@example.com"]);
     expect(result.response).toContain("250 2.0.0 OK");
-    expect(result.messageId).toMatch(/^<[0-9a-f-]+@open-vichar\.pages\.dev>$/);
+    expect(result.messageId).toMatch(/^<[0-9a-f-]+@mail\.example\.com>$/);
 
     const transcript = mock.getSent();
-    expect(transcript[0]).toBe("EHLO open-vichar.pages.dev\r\n");
+    expect(transcript[0]).toBe("EHLO mail.example.com\r\n");
     expect(transcript[1]).toBe("AUTH LOGIN\r\n");
     expect(transcript[2]).toBe(`${encodeBase64Utf8("sender@gmail.com")}\r\n`);
     expect(transcript[3]).toBe(`${encodeBase64Utf8("abcdefghijklmnop")}\r\n`);
