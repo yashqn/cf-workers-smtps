@@ -1,6 +1,6 @@
 {
   "name": "cf-workers-smtps",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency RFC 5321 SMTPS (TLS/465) transactional email client built natively for Cloudflare Workers using cloudflare:sockets.",
   "keywords": [
     "cloudflare",
